@@ -123,7 +123,9 @@ class NewsFeedCard extends HTMLElement {
       a.row, div.row { display: flex; gap: 12px; padding: 10px 16px;
               color: var(--primary-text-color); text-decoration: none;
               border-top: 1px solid var(--divider-color); }
-      a.row:hover { background: var(--secondary-background-color); }
+      @media (hover: hover) {
+        a.row:hover { background: var(--secondary-background-color); }
+      }
       .img { flex: 0 0 96px; height: 64px; border-radius: 8px; object-fit: cover;
              background: var(--secondary-background-color); }
       .noimg { display: flex; align-items: center; justify-content: center; font-size: 28px; }

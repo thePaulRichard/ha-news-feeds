@@ -67,11 +67,15 @@ Settings appears on its own.
 type: custom:news-ticker-card
 speed: 60        # pixels per second
 per_feed: 3      # newest headlines from each feed, taking turns
+pause_on_hover: true  # false = keep scrolling under the mouse
 ```
 
 ```yaml
 type: custom:news-feed-card   # all headlines newest first, chips per source
 ```
+
+The ticker pauses while a mouse is over it, never on touch screens (a tap
+would leave it stuck paused); clicking or tapping a headline opens it.
 
 Both take `feeds: [sensor.a, sensor.b]` to pick feeds and their order.
 

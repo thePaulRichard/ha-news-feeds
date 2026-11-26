@@ -5,11 +5,13 @@
 //   speed: 60                     # pixels per second (optional)
 //   per_feed: 3                   # newest headlines from each feed (optional)
 //   feeds: [sensor.rte]           # optional: these, in this order
+//   pause_on_hover: true          # optional: false = never pause
 //
 // Without `feeds` it takes every News feed, taking turns: the newest of
 // each, then the second of each, and so on. Headlines come from outside
 // feeds: inserted as text only (never HTML), and only http(s) links are
-// followed. Pauses on hover; with "reduce motion" on, the headlines wrap
+// followed. Pauses while a mouse is over it (not on touch screens, where
+// a tap would leave it stuck); a click or tap opens the story. With "reduce motion" on, the headlines wrap
 // instead of scrolling.
 const newsTickerFeeds = (hass, wanted) => {
   const ids = Array.isArray(wanted) && wanted.length
@@ -29,7 +31,7 @@ class NewsTickerCard extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = { speed: 60, per_feed: 3, ...(config || {}) };
+    this._config = { speed: 60, per_feed: 3, pause_on_hover: true, ...(config || {}) };
     this._key = null;
   }
 
@@ -69,7 +71,10 @@ class NewsTickerCard extends HTMLElement {
       .bar { overflow: hidden; white-space: nowrap; padding: 10px 0; }
       .track { display: inline-block; padding-left: 100%;
                animation: scroll linear infinite; }
-      .bar:hover .track { animation-play-state: paused; }
+      ${this._config.pause_on_hover === false ? "" : `
+      @media (hover: hover) and (pointer: fine) {
+        .bar:hover .track { animation-play-state: paused; }
+      }`}
       @keyframes scroll { from { transform: translateX(0); }
                           to { transform: translateX(-100%); } }
       a, span.t { color: var(--primary-text-color); text-decoration: none; }
